@@ -93,3 +93,30 @@ For exogenous Poisson heralds of rate $`\lambda`$ the expected number of accepte
 For example, with the same source proportions, $`\Gamma=0.1D`$ and no additional stipulated logical idle attenuation, $`DW=0.075`$ gives $`v_{\mathrm{floor}}\ge0.92081`$. A total instrument bound $`\delta=0.002`$ through delivery certifies average accepted fidelity at least $`0.95357`$ for every admitted window, with the instrument duration charged in $`L`$.
 
 This finite-clock construction uses at most three simultaneously stored raw links per endpoint. Its delivered Bell-pair count at specified fidelity is distinct from the asymptotic ebit rate after hashing. The numerical comparison on a fixed triple controls that triple's success probability, and the wall-clock formula charges one particular admission schedule.
+
+## Using all three pairs
+
+The [full-storage receiver](memory.md#extracting-a-hidden-pair) can also be evaluated with drift, storage errors and both false products. It changes only the $`(1,1)`$ branch. Alice uses the three overlapping pair filters and Bob projects onto the announced pair. This trades some average visibility for more successful assignments when one gap is particularly short.
+
+For each of the three possible genuine dyads with one false $`00`$, the probability of counts $`(1,1)`$ is $`1/2`$ and the correct filter succeeds with probability $`1/2`$. Each such dyad contributes $`q^2\alpha/4`$ with its own visibility. With one $`11`$ and two $`00`$ products, the two excitations sit at the same position. Every announced filter contains that position and the decoded bits disagree. These events contribute $`3\beta\alpha^2`$ to acceptance and zero Bell overlap. Adding the unchanged count-three rows above gives
+
+```math
+\begin{aligned}
+P_{\mathrm{all}}&=\tfrac34(q^2+4\alpha\beta)(q+\alpha),\\
+J_{\mathrm{all}}&=\tfrac38 q^2(q+\alpha)(1+\bar v).
+\end{aligned}
+```
+
+Here $`\bar v`$ is the average of the three storage-adjusted visibilities. For a uniform lower bound one can replace it by $`v_{\mathrm{floor}}`$. In the [ideal drift example](receiver.md#best-two-retained-inputs-at-matched-fidelity) this receiver accepts 48% of the triples and retains the same worst-case pair visibility $`ab`$.
+
+For a finite clock take $`q=0.8`$, $`\alpha=0.1999`$, $`\beta=0.0001`$, $`DW=DL=0.003`$, $`\lambda/D=1000`$ and $`\Gamma/D=0.1`$. The visibility floor is $`e^{-0.0033}`$. Use a complete flagged instrument error allowance $`\delta=0.0002`$ through delivery, including all effects after window closing. The same [instrument estimate](#a-certified-noisy-operating-region) gives
+
+```math
+\begin{aligned}
+P'&\ge P_{\mathrm{all}}-\delta \ge 0.479811964,\\
+F'&\ge (J_{\mathrm{all}}-\delta)/P_{\mathrm{all}}
+\ge 0.997811347 .
+\end{aligned}
+```
+
+Charging every window gives a rate of at least $`0.017916323\,\lambda`$. This is a modeled achievable point for the three-link instrument. The exact one-qubit bound assumes a common phase, vacuum faults alone and perfect accepted fidelity. The optimal noisy sequential receiver remains an open question.

@@ -1,16 +1,26 @@
 # Quantum Timestamped Entanglement
 
-Can three timestamped heralds deliver a useful Bell pair while the optical phase drifts? A receiver measures the local excitation count at each node and uses the surviving coherence to produce a logical Bell pair. It uses three raw-link memories per node and a classical success flag.
+How many qubits must each node keep to distill a perfect Bell pair from three heralds? Suppose each herald independently supplies a genuine single-excitation link with probability $`q`$, otherwise the vacuum. With an unknown uniform phase common to the triple, the optimal success for $`0\lt q\lt 1`$ is
 
-In an ideal example with 80% genuine heralds, the receiver succeeds on **44.8%** of triples, with **Bell fidelity of at least 95.24%**. At the same fidelity, any receiver acting only on a timestamp-selected pair from those triples succeeds on at most **33.64%**. The comparison uses one false-herald product state and the same offered timestamps.
+```math
+P_{\mathrm{one}}=\frac{q^2(3-q)}4,\qquad
+P_{\mathrm{full}}=\frac{3q^2}4 .
+```
+
+At 80% genuine heralds, keeping one qubit per node after the second arrival gives **35.2%** success. Keeping both qubits gives **48%**. Both receivers use all three inputs. The first applies an overlapping measurement on the first two links, announces which subspace survived and keeps a Bell qubit or one input for processing with the third. The [proof](science/memory.md) allows adaptive classical communication and counts all quantum memory between stages. [Broadfoot, Dorner and Jaksch](https://arxiv.org/pdf/0912.3214) supplied the full-storage construction.
+
+With **phase drift**, the target changes. In a worked example at the same genuine probability, the [overlapping filter](science/robustness.md#using-all-three-pairs) succeeds on 48% of triples with Bell fidelity at least $`F_*=(1+e^{-0.1})/2`$, about 95.24%. The [closest-pair fallback](science/receiver.md) gives 44.8%. Any receiver using only a timestamp-selected pair succeeds on at most 33.641% at that target. The optimal one-qubit probability with drift remains open.
 
 | Question | Result and scope |
 | --- | --- |
+| How much does a second stored qubit buy? | [Exact probabilities and matching receivers](science/memory.md) |
 | What do three heralds buy? | [Finite receiver and matched two-input bound](science/receiver.md) |
 | How much does noise erode the gain? | [Storage, latency and both false-herald products](science/robustness.md) |
 | What is the best rate in a sparse stream? | [Optimal Poisson-stream rate](science/stream.md) |
 | Can three heralds reveal the long-stream loss? | [Matched phase clocks and the four-herald test](science/matched-phase-diagnostics.md) |
 | How do I reproduce the examples? | [Verification commands and expected outputs](verification/README.md) |
+
+## From one triple to a stream
 
 Each isolated herald is separable after averaging over the unknown optical phase. The usable entanglement comes from the phase correlation between arrivals. For an ideal stream with **one false-herald product state**, Poisson herald rate $`\lambda`$, wrapped Brownian phase diffusion rate $`D`$, and fixed genuine probability $`q`$, the optimal sparse distillable rate is
 
@@ -33,7 +43,7 @@ Start with the [source and timing model](science/model.md), or follow the [scien
 
 ## Study the result
 
-The [30 milestones](learning/MILESTONES.md) follow one worked triple from relative phase to finite receiver performance, stream distillation and the four-herald diagnostic. The [Preskill bridge](learning/ANCHOR_BRIDGE.md) connects the argument to *Quantum Shannon Theory*, updated June 2025.
+The [30 milestones](learning/MILESTONES.md) follow one worked triple from relative phase to finite receiver performance, memory limits, stream distillation and the four-herald diagnostic. The [Preskill bridge](learning/ANCHOR_BRIDGE.md) connects the argument to *Quantum Shannon Theory*, updated June 2025.
 
 ## Purpose
 
