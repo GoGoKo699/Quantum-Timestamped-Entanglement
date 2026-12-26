@@ -1,6 +1,6 @@
 # Quantum Timestamped Entanglement in 30 milestones
 
-Follow one link from the first detector click to the optimal rate of an entire stream. M01–M12 assemble the physical and information-theoretic tools. M13–M30 use those tools to decode a three-herald block, compare it with any selected two-input receiver, explain which parts of that gain persist in a sparse stream, and test whether three clicks identify a phase clock.
+Follow one link from the first detector click to the optimal rate of an entire stream. M01–M12 assemble the physical and information-theoretic tools. M13–M30 use those tools to decode a three-herald block, compare memory limits and selected two-input receivers, explain which parts of that gain persist in a sparse stream, and test whether three clicks identify a phase clock.
 
 Chapter and section numbers refer to John Preskill's *Quantum Shannon Theory*, updated June 2025. The [Preskill bridge](ANCHOR_BRIDGE.md) connects the source notation to the research model. The [scientific account](../science/README.md) collects the full derivations.
 
@@ -114,25 +114,25 @@ Use M08 and M16 to isolate the dyad's entangled $`(1,1)`$ block. Its probability
 
 *What does the third input buy at the same fidelity target?*
 
-Use M15–M17 with genuine probability $`q=0.8`$ and both dimensionless gaps equal to $`0.05`$. Trace the $`95.24\%`$ target to the furthest pair of slots, the $`44.8\%`$ success to the three-input branches, and the approximate $`33.64\%`$ ceiling to the closest dyad's negativity. The example compares receivers at fixed timestamps. [Worked finite comparison](../science/receiver.md#best-two-retained-inputs-at-matched-fidelity)
+Use M15–M17 with genuine probability $`q=0.8`$ and both dimensionless gaps equal to $`0.05`$. Trace the $`95.24\%`$ target to the furthest pair of slots, the $`44.8\%`$ success to the three-input branches, and the approximate $`33.64\%`$ ceiling to the closest dyad's negativity. For those same gaps, applying the overlapping filter to the hidden pair also gives 48% at the same fidelity floor. [Worked finite comparison](../science/receiver.md#best-two-retained-inputs-at-matched-fidelity)
 
-### M19 Charge raw-memory time to coherence
+### M19 Keep only one qubit before the third arrival
 
-*Why can the oldest input cost fidelity even if the two selected clicks are close?*
+*How much can two nodes recover if both may use every herald but only one qubit survives the wait at each node?*
 
-Take the two-slot coherence from M15 and account for its loss in both stored raw links. Explain why the visibility depends on the elapsed time to decoding at each slot as well as the optical gap between them. Use the dephasing factor to compare timestamp selection under storage loss and under ideal storage. [Storage until a declared time](../science/robustness.md#storage-until-a-declared-time)
+Set the phase gaps in M18 to zero and require perfect delivery. Apply M15's overlapping filters first to the hidden pair and then to the first two arrivals. Reproduce the [0.352 and 0.480 totals](ANCHOR_BRIDGE.md#hold-the-phase-fixed-and-count-surviving-qubits). In the [memory converse](../science/memory.md#converse-for-arbitrary-compression), explain why a product component must vanish on every successful branch and why the two three-genuine sectors cannot each use all of $`M`$.
 
 ### M20 Verify a noisy advantage at a fidelity threshold
 
 *How can a third link still help when the receiver itself is imperfect?*
 
-Build on M17–M19 by tracking both false-click products $`\lvert00\rangle`$ and $`\lvert11\rangle`$. Identify receiver branches that pass the flags but are orthogonal to the target. Apply the success bound $`P-\delta`$ and explain how the Bell-overlap condition $`J-F_*P\ge\delta`$ certifies the fidelity target under a half-diamond instrument error $`\delta`$. Reproduce the $`44.64\%`$ lower bound at $`95\%`$ target fidelity and compare it with the ideal-memory two-input ceiling of $`33.74\%`$ in the declared example. [Certified noisy operating region](../science/robustness.md#a-certified-noisy-operating-region)
+Return to finite gaps. Account for the [storage time](../science/robustness.md#storage-until-a-declared-time) of both links in each surviving coherence. Build on M17–M19 by tracking both false-click products $`\lvert00\rangle`$ and $`\lvert11\rangle`$. Identify receiver branches that pass the flags but are orthogonal to the target. Apply the success bound $`P-\delta`$ and explain how the Bell-overlap condition $`J-F_*P\ge\delta`$ certifies the fidelity target under a half-diamond instrument error $`\delta`$. Reproduce the $`44.64\%`$ lower bound at $`95\%`$ target fidelity and compare it with the ideal-memory two-input ceiling of $`33.74\%`$ in the declared example. [Certified noisy operating region](../science/robustness.md#a-certified-noisy-operating-region)
 
 ### M21 Pay for empty windows and decoding
 
 *When does a per-triple advantage translate into a count of delivered pairs per time?*
 
-Use M12 and M18–M20 to explain how exactly-three Poisson arrivals in a fixed admission window and its processing time enter the finite-clock guarantee. Identify the visibility floor for any triple in the window. This completes the finite receiver and prepares the move to a stream optimum. [Counting wall-clock time](../science/robustness.md#counting-wall-clock-time)
+Use M12 and M18–M20 to explain how exactly-three Poisson arrivals in a fixed admission window and its processing time enter the finite-clock guarantee. Identify the visibility floor for any triple in the window and check which classical announcement the [one-qubit strategy](../science/memory.md#keeping-one-qubit) must complete before the third input. This completes the finite receiver and prepares the move to a stream optimum. [Counting wall-clock time](../science/robustness.md#counting-wall-clock-time)
 
 ### M22 Compress the description of a clean block
 

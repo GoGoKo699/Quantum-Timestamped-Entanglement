@@ -7,13 +7,13 @@ The educational anchor is **John Preskill, *Quantum Information*, Chapter 10: *Q
 | In the milestone map | Read in Preskill | Use it here |
 | --- | --- | --- |
 | M01–M12 | [§§10.2.1–10.2.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=21) | Follow mixing and measurement, evaluate von Neumann entropy, and use subadditivity and monotonicity after a measurement. |
-| M13–M21 | [§10.2.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=22) | Use the entropy and measurement background alongside the project's explicit count instrument and negativity bound. |
+| M13–M21 | [§10.2.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=22) | Use the entropy and measurement background alongside the count instrument, the restriction on retained quantum memory and the negativity bound. |
 | M22–M26 | [§§10.2.3–10.2.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=23), [§10.7.1](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=57) and [§10.8.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=70) | Identify the block's coherent information, compare with a separable state using data processing, and use one-way hashing on independent blocks. |
 | M27–M30 | [§§10.2.1–10.2.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=21) and [§10.8.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=70) | Connect dyad and triplet entropy scores to sparse-stream distillation, then contrast finite phase diagnosis with long-record entropy. |
 
 Preskill writes $`H(A)`$ for von Neumann entropy of subsystem $`A`$. The project uses $`S(\rho_A)`$ and reserves $`H`$ for classical entropy. Both write coherent information as the entropy of Bob's marginal minus the entropy of the joint state, $`I_c(A\rangle B)=S(\rho_B)-S(\rho_{AB})`$. The project measures entropy in bits and fidelity to a pure target by the expectation of its projector. The sparse Brownian calculation expresses gaps in units of $`D^{-1}`$, with phase diffusion rate $`D`$.
 
-The count circuit, negativity benchmark and Poisson averaging are developed in the [scientific account](../science/README.md). The chapter supplies the entropy inequalities, coherent information and hashing framework.
+The count circuit, exact memory bounds, negativity benchmark and Poisson averaging are developed in the [scientific account](../science/README.md). The chapter supplies the entropy inequalities, coherent information and hashing framework.
 
 ## From a state mixture to a useful measurement
 
@@ -69,6 +69,22 @@ P_2\le \frac{q^2}{2a}\simeq0.33641 .
 ```
 
 This inequality charges the full success probability, including low-fidelity outputs added to a success branch. It applies to operations on the selected two inputs, with the third input discarded. For a model that includes storage, a full flagged-instrument error budget, and both false-click polarities, follow the same success-versus-fidelity comparison in the [robustness analysis](../science/robustness.md).
+
+## Hold the phase fixed and count surviving qubits
+
+Keep $`q=0.8`$ but set both gaps in phase-coherence units to zero. Each false input is vacuum. Compare two receivers that may both use all three links, now requiring a perfect Bell pair. Preskill's discussion of mixtures helps explain the proof. A weighted sum of output states can have support on a single Bell vector only if every term of positive weight does too. A product Kraus operator must therefore reject every product component of the input.
+
+First consider exactly two genuine links. In the sector where each node sees one excitation, there are three possible hidden pairs. Alice can test all three with the same overlapping filters used above. Take the pair of positions one and three. The corresponding filter keeps both alternatives with amplitude $`1/\sqrt 2`$. Each other filter removes one alternative, and Bob's matching projection removes the other. The correct filter thus succeeds half the time, regardless of which pair was genuine. Adding the three possibilities gives $`3q^2(1-q)/4=0.096`$. The [column argument](../science/memory.md#extracting-a-hidden-pair) explains why no product branch can succeed on two distinct hidden pairs.
+
+Now compress before the third input. On the first two local bits, Alice uses overlapping two-dimensional subspaces of $`00,10,01`$ and rejects $`11`$. The $`10,01`$ outcome leads to immediate Bell extraction with contribution $`0.16`$. Each other outcome retains one raw link for use with the third and contributes $`0.096`$. Each receiver gets the same $`0.096`$ total from triples containing exactly two genuine links. To see why the optima differ, separate the two source cases.
+
+| Source component | One retained qubit | Both earlier qubits |
+| --- | --- | --- |
+| Exactly two genuine | 0.096 | 0.096 |
+| Three genuine | 0.256 | 0.384 |
+| Total | 0.352 | 0.480 |
+
+Follow the [compression proof](../science/memory.md#converse-for-arbitrary-compression) from the first two bits to the last input. The same first-stage vector $`M`$ appears in the two three-genuine sectors. Whenever both vacuum columns survive, exact rejection of the product components makes those sectors draw on orthogonal parts of $`M`$. This prevents counting its full norm twice. The [verification script](../verification/check_memory.py) checks the receivers and inserts a phase slip to show why acceptance alone cannot certify exact delivery.
 
 ## Follow the same positions into the rate proof
 

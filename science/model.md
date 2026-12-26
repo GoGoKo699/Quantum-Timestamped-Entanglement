@@ -34,6 +34,10 @@ Condition on the same three supplied timestamps and known source parameters. The
 
 In the basic finite comparison all operations and memories are ideal. The storage and gate extension declares when states are read out and bounds a comparator given ideal storage and earlier decoding. A third specimen measured as a phase pilot or used coherently is a different finite resource. The separate stream converse allows unrestricted collective processing of the stream.
 
+## Memory between arrivals
+
+In a second finite task the optical phase is common to all three arrivals and uniform, the only false link is $`|00\rangle`$ and $`0\lt q\lt 1`$. Both receivers may process all three links. Compare one retained qubit per node after the first two links with full storage, requiring a perfect Bell pair whenever success is declared. A delivered pair must remain inside the memory budget until the end of the trial. Classical histories are free. All quantum information surviving the delay counts. The [exact probabilities](memory.md) also cover a known imbalance in the two genuine amplitudes. The drifting examples use a separate approximate fidelity target.
+
 ## Distillable stream rate
 
 The timestamps form an exogenous Poisson process of observed herald rate $`\lambda`$, independent of phase realizations and false-click labels. The horizon is elapsed time and includes every waiting interval. The Poisson model is a source assumption. It does not model hardware dead time, the optical pump budget or attempts that fail to herald beyond their inclusion in the elapsed time.

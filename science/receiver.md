@@ -101,3 +101,7 @@ P_2\le
 Consequently $`P_3>P_2`$ on the open parameter range $`\min(a,b)>2/(2+q)`$. This bound covers arbitrary two-input postprocessing under the stated selection rule.
 
 For $`q=0.8`$ and $`D(t_2-t_1)=D(t_3-t_2)=0.05`$, the target fidelity is $`F_\star=0.952418709`$. The three-input success probability is $`0.448000`$, while the two-input upper bound is $`0.336407`$. The guarantee is conditional on the three chosen timestamps. A throughput comparison must also count the waiting time for those timestamps and the use of memory during the wait. See [storage and implementation errors](robustness.md).
+
+## Processing all three inputs with limited storage
+
+The fallback above favors the closest timestamps. In the same drift example, applying an overlapping filter also in the $`(1,1)`$ sector raises acceptance from 44.8% to 48% while preserving the worst-case fidelity floor. The [noisy calculation](robustness.md#using-all-three-pairs) gives the resulting average Bell overlap. If the phase is common and the accepted pair must be perfect, we can also compare receivers using **all three** links with different quantum memories. The [memory theorem](memory.md) gives both optima, including the strategy that retains only one qubit per node between arrivals two and three.
