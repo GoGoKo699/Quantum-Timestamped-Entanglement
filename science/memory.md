@@ -62,6 +62,8 @@ With full storage use this measurement for counts $`(1,1)`$. The [minority-posit
 P_{\mathrm{full}}=\frac{3q^2(1-q)}4+\frac{3q^3}4=\frac{3q^2}4 .
 ```
 
+With more heralds, a node can retain several candidate pairs in the same announcement. The [pattern receiver](hidden-positions.md) uses this observation to recover the full-storage optima through five heralds.
+
 ## Keeping one qubit
 
 Label the first two local strings $`x=00`$, $`i=10`$, $`j=01`$ and $`z=11`$. Alice projects onto one of the following two-dimensional subspaces with amplitude $`1/\sqrt 2`$, encodes the selected space in one qubit and announces its label. The remaining effect rejects $`z`$. Each of $`x,i,j`$ occurs twice, so the measurement is complete.

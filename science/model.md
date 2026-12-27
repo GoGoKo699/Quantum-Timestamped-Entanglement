@@ -38,6 +38,10 @@ In the basic finite comparison all operations and memories are ideal. The storag
 
 In a second finite task the optical phase is common to all three arrivals and uniform, the only false link is $`|00\rangle`$ and $`0\lt q\lt 1`$. Both receivers may process all three links. Compare one retained qubit per node after the first two links with full storage, requiring a perfect Bell pair whenever success is declared. A delivered pair must remain inside the memory budget until the end of the trial. Classical histories are free. All quantum information surviving the delay counts. The [exact probabilities](memory.md) also cover a known imbalance in the two genuine amplitudes. The drifting examples use a separate approximate fidelity target.
 
+## Blocks of hidden genuine links
+
+For the [block receiver](hidden-positions.md), keep the common uniform phase and independent vacuum faults. The nodes may store all $`n`$ raw links. Price one perfect Bell pair per offered block, or impose a lower bound on fidelity averaged over accepted outputs. The local counts are observable. Which positions are genuine remains hidden. The sequential comparison in the rare-link limit allows one qubit per node between arrivals and includes any delivered pair in that memory.
+
 ## Distillable stream rate
 
 The timestamps form an exogenous Poisson process of observed herald rate $`\lambda`$, independent of phase realizations and false-click labels. The horizon is elapsed time and includes every waiting interval. The Poisson model is a source assumption. It does not model hardware dead time, the optical pump budget or attempts that fail to herald beyond their inclusion in the elapsed time.

@@ -1,6 +1,6 @@
 # Quantum Timestamped Entanglement in 30 milestones
 
-Follow one link from the first detector click to the optimal rate of an entire stream. M01–M12 assemble the physical and information-theoretic tools. M13–M30 use those tools to decode a three-herald block, compare memory limits and selected two-input receivers, explain which parts of that gain persist in a sparse stream, and test whether three clicks identify a phase clock.
+Follow one link from the first detector click to the optimal rate of an entire stream. M01–M12 assemble the physical and information-theoretic tools. M13–M30 use those tools to decode a triple, compare memory limits, pair hidden positions in larger blocks, explain which parts of that gain persist in a sparse stream, and test whether three clicks identify a phase clock.
 
 Chapter and section numbers refer to John Preskill's *Quantum Shannon Theory*, updated June 2025. The [Preskill bridge](ANCHOR_BRIDGE.md) connects the source notation to the research model. The [scientific account](../science/README.md) collects the full derivations.
 
@@ -76,7 +76,7 @@ Extend M09 to conditional entropy and conditional mutual information. Use strong
 
 *What changes when the three given timestamps become an entire sequence of random arrivals?*
 
-Join M04 and M07–M11. State the finite task as success per offered triple at a Bell fidelity target. State the stream task as delivered ebits per elapsed time with vanishing unconditional error. Use the Poisson rate $`\lambda`$ and phase-decay rate $`D`$ to form the dimensionless ratio $`\lambda/D`$, and explain why the long observation limit comes first. [Source, timing and tasks](../science/model.md)
+Join M04 and M07–M11. State the finite task as success per offered block at a Bell fidelity target, including the case of perfect delivery. State the stream task as delivered ebits per elapsed time with vanishing unconditional error. Use the Poisson rate $`\lambda`$ and phase-decay rate $`D`$ to form the dimensionless ratio $`\lambda/D`$, and explain why the long observation limit comes first. [Source, timing and tasks](../science/model.md)
 
 ## Narrative and innovation
 
@@ -110,17 +110,19 @@ With M13–M15, account for genuine triples in sectors $`(1,2)`$ and $`(2,1)`$, 
 
 Use M08 and M16 to isolate the dyad's entangled $`(1,1)`$ block. Its probability is $`q^2/2`$ and its normalized negativity is $`v/2`$. Multiply them to obtain $`P(F-1/2)\le q^2v/4`$ for any accepted dyad output at $`F>1/2`$. [Best two retained inputs](../science/receiver.md#best-two-retained-inputs-at-matched-fidelity)
 
-### M18 Compare both receivers on one offered triple
+Compare the two receivers on the same offered triple with genuine probability $`q=0.8`$ and both dimensionless gaps equal to $`0.05`$. Trace the $`95.24\%`$ target to the furthest pair of slots, the $`44.8\%`$ success to the three-input branches, and the approximate $`33.64\%`$ ceiling to the closest dyad's negativity. For those same gaps, applying the overlapping filter to the hidden pair also gives 48% at the same fidelity floor. [Worked finite comparison](../science/receiver.md#best-two-retained-inputs-at-matched-fidelity)
 
-*What does the third input buy at the same fidelity target?*
-
-Use M15–M17 with genuine probability $`q=0.8`$ and both dimensionless gaps equal to $`0.05`$. Trace the $`95.24\%`$ target to the furthest pair of slots, the $`44.8\%`$ success to the three-input branches, and the approximate $`33.64\%`$ ceiling to the closest dyad's negativity. For those same gaps, applying the overlapping filter to the hidden pair also gives 48% at the same fidelity floor. [Worked finite comparison](../science/receiver.md#best-two-retained-inputs-at-matched-fidelity)
-
-### M19 Keep only one qubit before the third arrival
+### M18 Keep only one qubit before the third arrival
 
 *How much can two nodes recover if both may use every herald but only one qubit survives the wait at each node?*
 
-Set the phase gaps in M18 to zero and require perfect delivery. Apply M15's overlapping filters first to the hidden pair and then to the first two arrivals. Reproduce the [0.352 and 0.480 totals](ANCHOR_BRIDGE.md#hold-the-phase-fixed-and-count-surviving-qubits). In the [memory converse](../science/memory.md#converse-for-arbitrary-compression), explain why a product component must vanish on every successful branch and why the two three-genuine sectors cannot each use all of $`M`$.
+Set the phase gaps in M17 to zero and require perfect delivery. Apply M15's overlapping filters first to the hidden pair and then to the first two arrivals. Reproduce the [0.352 and 0.480 totals](ANCHOR_BRIDGE.md#hold-the-phase-fixed-and-count-surviving-qubits). In the [memory converse](../science/memory.md#converse-for-arbitrary-compression), explain why a product component must vanish on every successful branch and why the two three-genuine sectors cannot each use all of $`M`$.
+
+### M19 Pair positions without learning the assignments
+
+*How can three genuine links in four unknown positions give a perfect Bell pair whenever the counts are one and two?*
+
+Keep the common phase of M18 and allow full storage. Use M05–M07 to [follow Bob's pattern announcement](ANCHOR_BRIDGE.md#which-of-four-positions-was-empty). Predict what happens if he also announces the orientations. Using M10 and Preskill §10.5.1, explain why a shared random phase per position gives a separable comparison that still contains every disjoint assignment. Recover the [bound for count one](../science/hidden-positions.md#exact-sectors) and identify why this settles all sectors through five heralds. Explain how the score $`2J-P`$ accounts for imperfect accepted records and why [consecutive dyads](../science/hidden-positions.md#rare-genuine-links) suffice to leading order when $`nq^2\to0`$ as $`n`$ grows.
 
 ### M20 Verify a noisy advantage at a fidelity threshold
 
@@ -168,7 +170,7 @@ Combine M04, M11 and M25. Reset the phase across the largest gap to split the re
 
 *Why does the leading useful rate count two nearby genuine clicks?*
 
-Use M16, M25 and M26 to read the dyad yield $`Y_2`$ as the weight-one acceptance probability times its coherent information. Integrate this yield over the rescaled Poisson gap to obtain $`C\simeq0.20336`$. With fixed one-sided false-herald probability $`1-q`$, explain how the true-click genie bounds the rate from above and odd-weight filtering supplies the matching factor $`q^2`$ from below. [Two-click yield](../science/stream.md#two-and-three-clicks) · [One-sided false heralds](../science/stream.md#one-sided-false-heralds)
+Distinguish M19's rare genuine labels at fixed block phase from the sparse arrival times here. Use M16, M25 and M26 to read the dyad yield $`Y_2`$ as the weight-one acceptance probability times its coherent information. Integrate this yield over the rescaled Poisson gap to obtain $`C\simeq0.20336`$. With fixed one-sided false-herald probability $`1-q`$, explain how the true-click genie bounds the rate from above and odd-weight filtering supplies the matching factor $`q^2`$ from below. [Two-click yield](../science/stream.md#two-and-three-clicks) · [One-sided false heralds](../science/stream.md#one-sided-false-heralds)
 
 ### M28 Locate the first clean three-click correction
 
@@ -186,4 +188,4 @@ Use M24 and M26–M28 to follow the short-gap cluster rule through one, two, thr
 
 *How can two sources agree on the whole state of every triplet and still give different long-stream rates?*
 
-Bring M04, M14 and M22–M29 together. The phase harmonics of orders zero and one determine every triplet, so the finite triplet gain applies identically under either matched phase clock. For four heralds, the coherence between $`0011`$ and $`1100`$ samples the second harmonic across its middle gap. Separate this finite diagnostic from the rate question. At fixed Poisson intensity in the clean, weak-noise stream, the matched clocks have different entropy rates even though their three-click states agree. Identify which assumptions distinguish this limit from the sparse Brownian expansion. [Matched phase clocks](../science/matched-phase-diagnostics.md) · [Verification](../verification/README.md)
+Bring M04, M14 and M22–M29 together. The phase harmonics of orders zero and one determine every triplet, so the finite triplet gain applies identically under either matched phase clock. M19 kept a static phase to extract one pair. With a drifting phase on four genuine heralds, the coherence between $`0011`$ and $`1100`$ samples the second harmonic across its middle gap. Separate this finite diagnostic from the rate question. At fixed Poisson intensity in the clean, weak-noise stream, the matched clocks have different entropy rates even though their three-click states agree. Identify which assumptions distinguish this limit from the sparse Brownian expansion. [Matched phase clocks](../science/matched-phase-diagnostics.md) · [Verification](../verification/README.md)
