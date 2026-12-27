@@ -1,13 +1,13 @@
 # From Preskill to timestamped entanglement
 
-The educational anchor is **John Preskill, *Quantum Information*, Chapter 10: *Quantum Shannon Theory*, updated June 2025**. Use the [official chapter PDF](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf). The [30 milestones](MILESTONES.md) lead from one raw link through the three-herald receiver to the rate of a random stream and the four-herald diagnostic.
+The educational anchor is **John Preskill, *Quantum Information*, Chapter 10: *Quantum Shannon Theory*, updated June 2025**. Use the [official chapter PDF](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf). The [30 milestones](MILESTONES.md) lead from one raw link through the three-herald receiver and larger hidden subsets to the rate of a random stream and the four-herald diagnostic.
 
 ## Reading route
 
 | In the milestone map | Read in Preskill | Use it here |
 | --- | --- | --- |
 | M01–M12 | [§§10.2.1–10.2.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=21) | Follow mixing and measurement, evaluate von Neumann entropy, and use subadditivity and monotonicity after a measurement. |
-| M13–M21 | [§10.2.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=22) | Use the entropy and measurement background alongside the count instrument, the restriction on retained quantum memory and the negativity bound. |
+| M13–M21 | [§10.2.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=22) and [§10.5.1](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=43) | Follow the count instrument, the restriction on retained memory and the negativity bound. Use shared classical randomness to construct a separable comparison. |
 | M22–M26 | [§§10.2.3–10.2.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=23), [§10.7.1](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=57) and [§10.8.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=70) | Identify the block's coherent information, compare with a separable state using data processing, and use one-way hashing on independent blocks. |
 | M27–M30 | [§§10.2.1–10.2.4](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=21) and [§10.8.2](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf#page=70) | Connect dyad and triplet entropy scores to sparse-stream distillation, then contrast finite phase diagnosis with long-record entropy. |
 
@@ -86,6 +86,23 @@ Now compress before the third input. On the first two local bits, Alice uses ove
 
 Follow the [compression proof](../science/memory.md#converse-for-arbitrary-compression) from the first two bits to the last input. The same first-stage vector $`M`$ appears in the two three-genuine sectors. Whenever both vacuum columns survive, exact rejection of the product components makes those sectors draw on orthogonal parts of $`M`$. This prevents counting its full norm twice. The [verification script](../verification/check_memory.py) checks the receivers and inserts a phase slip to show why acceptance alone cannot certify exact delivery.
 
+## Which of four positions was empty?
+
+Keep the common phase. Suppose Alice has one excitation and Bob has two among four positions. Exactly one herald was vacuum. Bob can split the four positions into two pairs so that he occupies one slot in each. For example, if he occupies 2 and 4, either $`(1,2),(3,4)`$ or $`(1,4),(2,3)`$ is compatible. The measurement gives each compatible pattern amplitude $`1/\sqrt2`$.
+
+Imagine the first pattern is announced. Alice sees one excitation in the first pair. She knows both positions in it were genuine. If the remaining records locate Bob's other excitation at 4, the two surviving assignments are
+
+| Alice occupies | Bob occupies |
+| --- | --- |
+| 1 | 2 and 4 |
+| 2 | 1 and 4 |
+
+Both arose from the same genuine set. They carried the same optical phase and the same measurement amplitude, so Alice and Bob can decode them as one Bell pair. If Bob had first written down his occupied positions, the two rows would leave distinguishable records. Forgetting that record later would give fidelity one half.
+
+Preskill §10.5.1 explains how to prepare separable states with shared classical randomness. Apply that idea on five positions with the same counts. Each node starts with an equal superposition of its possible local subsets. The nodes apply the same random phase to occupied slots at each position. With probability $`3/5`$ the subsets are disjoint, and those terms retain precisely the desired coherences. The other $`2/5`$ places an excitation from each node at the same position. The [Bell test](../science/hidden-positions.md#a-separable-comparison) on this entire separable input has nonpositive score. Even if the overlapping part contributes its most negative possible score, the desired part can contribute at most $`(2/5)/(3/5)=2/3`$ per unit weight. Bob can pair two of his three empty positions with his occupied ones, so Alice hits a pair with exactly this probability.
+
+The [same comparison principle](../science/hidden-positions.md#rare-genuine-links) explains the dilute limit. Adding a small double-occupation component to each raw link suffices to make the source separable. Its total added weight across the block then bounds Bell success. When $`nq^2\to0`$ the leading added weight matches the success of testing consecutive dyads. This counts one possible delivery for a whole block. The stream question below counts every distilled ebit over elapsed time.
+
 ## Follow the same positions into the rate proof
 
 In the ideal clean stream, use the same three timestamps and keep the entire logical qutrit when the count sector supports it. The finite receiver converts this sector to one heralded logical Bell pair. The stream receiver retains the sector and distills with many compatible outputs. The distillation score of a two-click block is obtained from its accepted branch's coherent information. Its reduced state is maximally mixed and its joint entropy is the binary entropy of the Bell weights. Including the half of the runs with matching local counts gives, for a gap $`x`$ in units of $`D^{-1}`$,
@@ -96,7 +113,7 @@ Y_2(x)=\frac12\left[1-h_2\!\left(\frac{1+e^{-x}}2\right)\right],
 h_2(p)=-p\log_2p-(1-p)\log_2(1-p).
 ```
 
-For the two short gaps just used, $`Y_2(0.05)\simeq0.41730`$ ebits per offered clean dyad. The three-click analogue includes the nontrivial sector probability $`3/4`$ and uses the entropy of $`M_3`$. It is $`\tfrac34[\log_2 3-S(M_3)]\simeq0.97116`$ ebits per offered clean triplet. These figures count the offered clean blocks. Converting them to a rate also counts the time spent waiting for suitable clicks.
+For the two short gaps in the worked triple, $`Y_2(0.05)\simeq0.41730`$ ebits per offered clean dyad. The three-click analogue includes the nontrivial sector probability $`3/4`$ and uses the entropy of $`M_3`$. It is $`\tfrac34[\log_2 3-S(M_3)]\simeq0.97116`$ ebits per offered clean triplet. These figures count the offered clean blocks. Converting them to a rate also counts the time spent waiting for suitable clicks.
 
 The key step in the stream analysis is to express each clean timestamp block of $`n`$ links as a maximally correlated state with the entropy of an auxiliary state $`\sigma`$. Its uniform endpoint marginal has entropy $`n`$, yielding the coherent information $`n-S(\sigma)`$. After binning timestamps and removing cross-block phase, one-way hashing approaches that score. For the converse, compare the block with its separable diagonal state, evolve both through the same LOCC protocol, and test for the ideal Bell output. Relative-entropy monotonicity makes the same score an upper bound on the asymptotic rate.
 

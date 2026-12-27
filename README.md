@@ -1,6 +1,6 @@
 # Quantum Timestamped Entanglement
 
-How many qubits must each node keep to distill a perfect Bell pair from three heralds? Suppose each herald independently supplies a genuine single-excitation link with probability $`q`$, otherwise the vacuum. With an unknown uniform phase common to the triple, the optimal success for $`0\lt q\lt 1`$ is
+How many qubits must each node keep to distill a perfect Bell pair from three heralds? Suppose each herald independently supplies a balanced single-excitation link with probability $`q`$, otherwise the vacuum. With an unknown uniform phase common to the triple, the optimal success for $`0\lt q\lt 1`$ is
 
 ```math
 P_{\mathrm{one}}=\frac{q^2(3-q)}4,\qquad
@@ -9,11 +9,14 @@ P_{\mathrm{full}}=\frac{3q^2}4 .
 
 At 80% genuine heralds, keeping one qubit per node after the second arrival gives **35.2%** success. Keeping both qubits gives **48%**. Both receivers use all three inputs. The first applies an overlapping measurement on the first two links, announces which subspace survived and keeps a Bell qubit or one input for processing with the third. The [proof](science/memory.md) allows adaptive classical communication and counts all quantum memory between stages. [Broadfoot, Dorner and Jaksch](https://arxiv.org/pdf/0912.3214) supplied the full-storage construction.
 
+With **four or five heralds** under that same static phase, the full-storage optima climb to **69.12%** and **77.44%**. [Pairing without revealing orientations](science/hidden-positions.md) works even when the nodes have no record of which heralds were genuine. Bob announces pairs of positions containing one of his excitations each. Alice finds a pair that also contains one of hers. The two possible assignments remain coherent. For $`n\to\infty`$ with $`nq^2\to0`$, testing consecutive dyads with just one qubit retained per node already attains the leading perfect success $`nq^2/4`$.
+
 With **phase drift**, the target changes. In a worked example at the same genuine probability, the [overlapping filter](science/robustness.md#using-all-three-pairs) succeeds on 48% of triples with Bell fidelity at least $`F_*=(1+e^{-0.1})/2`$, about 95.24%. The [closest-pair fallback](science/receiver.md) gives 44.8%. Any receiver using only a timestamp-selected pair succeeds on at most 33.641% at that target. The optimal one-qubit probability with drift remains open.
 
 | Question | Result and scope |
 | --- | --- |
 | How much does a second stored qubit buy? | [Exact probabilities and matching receivers](science/memory.md) |
+| How often can an unlabelled block yield a Bell pair? | [Optimal sectors, the fidelity tradeoff through five heralds and rare genuine links](science/hidden-positions.md) |
 | What do three heralds buy? | [Finite receiver and matched two-input bound](science/receiver.md) |
 | How much does noise erode the gain? | [Storage, latency and both false-herald products](science/robustness.md) |
 | What is the best rate in a sparse stream? | [Optimal Poisson-stream rate](science/stream.md) |
@@ -43,7 +46,7 @@ Start with the [source and timing model](science/model.md), or follow the [scien
 
 ## Study the result
 
-The [30 milestones](learning/MILESTONES.md) follow one worked triple from relative phase to finite receiver performance, memory limits, stream distillation and the four-herald diagnostic. The [Preskill bridge](learning/ANCHOR_BRIDGE.md) connects the argument to *Quantum Shannon Theory*, updated June 2025.
+The [30 milestones](learning/MILESTONES.md) follow a worked triple and a four-position pairing through memory limits, stream distillation and phase diagnosis. The [Preskill bridge](learning/ANCHOR_BRIDGE.md) connects the argument to *Quantum Shannon Theory*, updated June 2025.
 
 ## Purpose
 
