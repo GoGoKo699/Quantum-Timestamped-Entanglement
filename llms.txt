@@ -29,3 +29,9 @@ The four- and five-herald optima assume independent vacuum faults, one common un
 The selected-pair upper bound permits arbitrary processing of one timestamp-selected raw dyad from the supplied triple. In the robustness comparison the dyad receiver gets ideal storage and may decode early. The finite noisy receiver meets a Bell fidelity target averaged over accepted outputs. The ideal stream rate counts distilled ebits per elapsed time, with the long observation limit before the sparse limit. The q² leading factor uses one false-click product state. The clean second coefficient assumes all heralds genuine. The three-cell memory count is for raw links at each endpoint. Outer hashing requires additional block storage.
 
 The matched-clock rate theorem assumes ideal memories, all heralds genuine, a fixed Poisson herald intensity and weak phase noise after the long observation limit. Its four-herald diagnostic uses genuine links at any supplied distinct timestamps.
+
+## When one herald is much more reliable
+
+[Result, assumptions and limitations](science/unequal-heralds.md) · [Worked question](learning/ANCHOR_BRIDGE.md) · [Finite check](verification/check_unequal_heralds.py)
+
+For one reliable label and four ordinary ones, write both amplitudes after a subset announcement and a matching label. How does the filter remove a record of which node held the reliable excitation?

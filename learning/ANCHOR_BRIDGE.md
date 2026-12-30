@@ -128,3 +128,9 @@ The worked triplet only samples the first harmonic of the gap phase. Any survivi
 Four heralds permit the two local strings $`x=0011`$ and $`y=1100`$. The two sequences have the same total excitation count, but the middle gap carries suffix charge two. Keep their span on each side, then measure the logical $`X`$ basis and compare the two classical outcomes. Their parity tests precisely the coherence where the two models differ. The [matched-clock proof](../science/matched-phase-diagnostics.md) gives the exact success probability and why this local measurement reaches it.
 
 For the clean, ideal Poisson stream, hold the herald intensity $`\lambda`$ fixed, define the long-time rate first, and let $`\kappa`$ tend to zero. The Brownian clock's rate deficit from $`\lambda`$ ebits per time has order $`\sqrt{\lambda\kappa}`$. The jump clock loses $`(\kappa/4)\log_2(\lambda/\kappa)+O_\lambda(\kappa)`$. The sparse expansion above instead sends the herald intensity to zero relative to the Brownian diffusion rate. [Quantum Phase Drift Capacity](https://github.com/GoGoKo699/Quantum-Phase-Drift-Capacity) uses the same charge calculation for communication on a fixed-cadence train, with every transmitted carrier counted.
+
+## When one herald is much more reliable
+
+For one reliable label and four ordinary ones, write both amplitudes after a subset announcement and a matching label. How does the filter remove a record of which node held the reliable excitation?
+
+[Work through the argument](../science/unequal-heralds.md) · [Check a finite case](../verification/check_unequal_heralds.py)

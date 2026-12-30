@@ -40,6 +40,10 @@ At any three supplied timestamps, two phase clocks can give exactly the same sou
 
 The [matched-clock result](science/matched-phase-diagnostics.md) uses the same harmonic construction as [Quantum Phase Drift Capacity](https://github.com/GoGoKo699/Quantum-Phase-Drift-Capacity), which studies unassisted transmission at fixed cadence.
 
+## When one herald is much more reliable
+
+An adaptive pairing of five labels can deliver a perfect Bell pair on four chances in fourteen in the one-excitation-per-node sector. The best fixed pairing gives three. [Proof and example](science/unequal-heralds.md)
+
 ## Read the science
 
 Start with the [source and timing model](science/model.md), or follow the [scientific account](science/README.md). The [related work](references/RELATED_WORK.md) covers prior two-copy and three-to-one distillation, flexible pairing and the stochastic rate question. [Download the BibTeX bibliography](references/references.bib).
