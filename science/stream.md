@@ -187,3 +187,7 @@ For an upper bound, reveal every genuine-versus-false label to the endpoints. Di
 To attain the leading order without those labels, retain two-click clusters and apply the local odd-weight checks. Only two genuine links can pass, and they pass together with probability $`q^2/2`$. Thus the achievable score is the two-click contribution above multiplied by $`q^2`$. With $`L\to\infty`$ and $`\varepsilon L\to0`$, its leading coefficient matches the upper bound. The proof of the second coefficient uses the clean source.
 
 The dyad distillation step and its dephased-state yield are inherited from earlier work on remote entanglement. The stream result evaluates the timestamped source with a collective LOCC converse and identifies the first rate contribution of coherent three-click processing. [Rozpędek et al., *Optimizing practical entanglement distillation*, Sec. IV.D and Appendix H](https://doi.org/10.1103/PhysRevA.97.062333) · [Kalb et al., *Entanglement Distillation between Solid-State Quantum Network Nodes*](https://arxiv.org/abs/1703.03244) · [Lu et al., *Entanglement Model for Mode-Pairing Quantum Key Distribution*](https://arxiv.org/abs/2304.09621)
+
+## What is a timestamp worth in a sparse stream?
+
+For genuine links with arrival order but no timing information, sparse Brownian phase diffusion reduces the optimal yield to λ³/(4D² ln 2) to leading order, a further factor of order λ/D below timestamped reception. See the [derivation and assumptions](hidden-gaps.md).

@@ -9,3 +9,7 @@
 7. [Matched phase clocks](matched-phase-diagnostics.md) proves complete agreement through three heralds, an optimal local four-herald test, and different long-record distillation deficits at fixed Poisson intensity. [Quantum Phase Drift Capacity](https://github.com/GoGoKo699/Quantum-Phase-Drift-Capacity) gives the fixed-cadence carrier-channel counterpart.
 
 See [prior work](../references/RELATED_WORK.md) for the inherited constructions and [verification](../verification/README.md) for reproducible finite checks.
+
+## What is a timestamp worth in a sparse stream?
+
+For genuine links with arrival order but no timing information, sparse Brownian phase diffusion reduces the optimal yield to λ³/(4D² ln 2) to leading order, a further factor of order λ/D below timestamped reception. [Proof](hidden-gaps.md) · [Calculation](../verification/check_hidden_gaps.py)
