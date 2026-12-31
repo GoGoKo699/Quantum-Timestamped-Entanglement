@@ -189,3 +189,9 @@ Use M24 and M26–M28 to follow the short-gap cluster rule through one, two, thr
 *How can two sources agree on the whole state of every triplet and still give different long-stream rates?*
 
 Bring M04, M14 and M22–M29 together. The phase harmonics of orders zero and one determine every triplet, so the finite triplet gain applies identically under either matched phase clock. M19 kept a static phase to extract one pair. With a drifting phase on four genuine heralds, the coherence between $`0011`$ and $`1100`$ samples the second harmonic across its middle gap. Separate this finite diagnostic from the rate question. At fixed Poisson intensity in the clean, weak-noise stream, the matched clocks have different entropy rates even though their three-click states agree. Identify which assumptions distinguish this limit from the sparse Brownian expansion. [Matched phase clocks](../science/matched-phase-diagnostics.md) · [Verification](../verification/README.md)
+
+## What is a timestamp worth in a sparse stream?
+
+Why does averaging the coherence of a pair before hashing give a different rate from hashing different time gaps separately?
+
+[Starting result](../science/stream.md) · [Solution](../science/hidden-gaps.md) · [Finite example](../verification/check_hidden_gaps.py)

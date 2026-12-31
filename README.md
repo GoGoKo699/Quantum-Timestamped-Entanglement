@@ -52,6 +52,12 @@ Start with the [source and timing model](science/model.md), or follow the [scien
 
 The [30 milestones](learning/MILESTONES.md) follow a worked triple and a four-position pairing through memory limits, stream distillation and phase diagnosis. The [Preskill bridge](learning/ANCHOR_BRIDGE.md) connects the argument to *Quantum Shannon Theory*, updated June 2025.
 
+## What is a timestamp worth in a sparse stream?
+
+For genuine links with arrival order but no timing information, sparse Brownian phase diffusion reduces the optimal yield to λ³/(4D² ln 2) to leading order, a further factor of order λ/D below timestamped reception.
+
+[Proof and scope](science/hidden-gaps.md) · [Reproduce the calculation](verification/README.md#hidden-gaps)
+
 ## Purpose
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

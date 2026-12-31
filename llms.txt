@@ -35,3 +35,8 @@ The matched-clock rate theorem assumes ideal memories, all heralds genuine, a fi
 [Result, assumptions and limitations](science/unequal-heralds.md) · [Worked question](learning/ANCHOR_BRIDGE.md) · [Finite check](verification/check_unequal_heralds.py)
 
 For one reliable label and four ordinary ones, write both amplitudes after a subset announcement and a matching label. How does the filter remove a record of which node held the reliable excitation?
+
+## What is a timestamp worth in a sparse stream?
+
+- [Argument and assumptions](science/hidden-gaps.md) — For genuine links with arrival order but no timing information, sparse Brownian phase diffusion reduces the optimal yield to λ³/(4D² ln 2) to leading order, a further factor of order λ/D below timestamped reception.
+- [Finite example](verification/check_hidden_gaps.py) — Builds the entire averaged auxiliary matrix through five arrivals. Its eigenvalue entropy tests the coefficient before taking the long-stream limit.

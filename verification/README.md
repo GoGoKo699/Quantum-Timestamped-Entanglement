@@ -32,3 +32,24 @@ The sparse-rate checks use Gauss–Legendre quadrature in a squared gap coordina
 ## Matched clocks
 
 The [matched-clock script](check_matched_phase.py) checks equality of the complete clean source states up to three heralds, the four-herald coherence that gives the exact discrimination probability, and the jump-parity entropy integral. See the [proof](../science/matched-phase-diagnostics.md) for the long-record rate bounds.
+
+## Hidden gaps
+
+[Proof](../science/hidden-gaps.md) · [Script](check_hidden_gaps.py)
+
+Builds the entire averaged auxiliary matrix through five arrivals. Its eigenvalue entropy tests the coefficient before taking the long-stream limit.
+
+Run with Python 3.11 or later with NumPy at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_hidden_gaps.py
+```
+
+Expected output follows.
+
+```text
+2 0.360313
+3 0.720627
+4 1.08094
+5 1.441254
+```
